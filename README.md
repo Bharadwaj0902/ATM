@@ -4,6 +4,12 @@
 
 A Python command-line simulation of an ATM session. Sign in with a demo account, make a deposit, withdraw funds, check the balance or change the demo password. The menu stays open until you choose **5** to exit.
 
+## Demo preview
+
+![Illustrated ATM demo: deposit 300, withdraw 150, and check the resulting balance of 2,150 units](./preview.svg)
+
+This walkthrough uses fictional values and shows the same steps you can try below.
+
 ## Try a transaction
 
 ```sh
