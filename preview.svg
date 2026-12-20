@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="490" viewBox="0 0 800 490" role="img" aria-labelledby="title desc">
+<title id="title">ATM Simulator: sample transaction flow</title>
+<desc id="desc">A fictional account starts with 2,000 units. Deposit 300 to reach 2,300 and withdraw 150 to reach 2,150. Checking the balance returns 2,150.</desc>
+<rect width="800" height="490" rx="26" fill="#0b1725"/>
+<rect x="1" y="1" width="798" height="488" rx="25" fill="none" stroke="#34516a"/>
+<g font-family="system-ui, sans-serif">
+<text x="46" y="53" fill="#79e1c2" font-size="16" font-weight="700" letter-spacing="2">PYTHON CONSOLE DEMO</text>
+<text x="44" y="107" fill="#f2f7fa" font-size="47" font-weight="750">ATM Simulator</text>
+<text x="46" y="143" fill="#b7c8d7" font-size="20">Sample session · Starting balance: 2,000 units</text>
+</g>
+<rect x="44" y="175" width="712" height="252" rx="14" fill="#101f2e" stroke="#34516a"/>
+<path d="M44 220H756 M66 290H734 M66 358H734" stroke="#34516a"/>
+<circle cx="68" cy="198" r="4.5" fill="#79e1c2"/><circle cx="83" cy="198" r="4.5" fill="#7397b3"/><circle cx="98" cy="198" r="4.5" fill="#7397b3"/>
+<g font-family="ui-monospace, monospace">
+<text x="118" y="204" fill="#c0d0dd" font-size="16">Demo account session</text>
+<g font-size="20" font-weight="700" fill="#79e1c2"><text x="69" y="265">02</text><text x="69" y="333">01</text><text x="69" y="401">03</text></g>
+<g font-size="23" font-weight="700" fill="#f2f7fa"><text x="131" y="265">Deposit 300</text><text x="131" y="333">Withdraw 150</text><text x="131" y="401">Check balance</text></g>
+<g font-size="20" fill="#b7c8d7" text-anchor="end"><text x="724" y="265">Balance: 2,300</text><text x="724" y="333">Balance: 2,150</text><text x="724" y="401">Balance: 2,150</text></g>
+</g>
+<text x="46" y="460" fill="#b7c8d7" font-family="system-ui, sans-serif" font-size="16">Illustrated walkthrough · Fictional data · No banking connection</text>
+</svg>
