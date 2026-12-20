@@ -1,115 +1,109 @@
-#----Atm project without file handling----
+"""In-memory ATM simulation. Use only the fictional accounts below."""
+
+
 class ATM:
     def __init__(self):
-        self.Username = ['krishna', 'kumar', 'kaushik', 'nawaz']
-        self.Password = ['abc123', 'ab12', 'abc12', '111']
-        self.Pin = [1234, 2345, 3456, 8999]
-        self.count = 0
-        self.U_password = ''
-        self.option = 0
+        self.Username = ["demo", "guest"]
+        self.Password = ["sample", "example"]
+        self.Pin = [6789, 1234]
         self.current_index = 0
-        self.balance = 2000
-        self.Login()
+        self._balances = {}
 
-    def withdraw(self):
-        withdraw_ampunt = int(input("Enter amount to withdraw : "))
-        pin = int(input("Enter Your Pin Number : "))
-        if pin == self.Pin[self.current_index]:
-            if self.balance > withdraw_ampunt:
-                print("Your Previous Balance : ", self.balance)
-                self.balance -= withdraw_ampunt
-                print("Your Balance is ", self.balance)
-            else:
-                print("Insufficient Balance")
-        else:
-            print("Invalid Pin Number")
-        self.Option()
+    @property
+    def balance(self):
+        return self._balances.get(self.current_index, 2000)
 
-    def Deposit(self):
-        deposit_amount = int(input("Enter Amount to Deposit : "))
-        pin = int(input("Enter Your Pin Number : "))
-        if pin == self.Pin[self.current_index]:
-            self.balance += deposit_amount
-            print("Successfully Deposited...")
-        else:
-            print("PIN is not valid")
-        self.Option()
-
-    def Balance(self):
-        pin = int(input("Enter Your Pin Number : "))
-        if pin == self.Pin[self.current_index]:
-            print("Your Balance is ", self.balance)
-        else:
-            print("PIN is not valid")
-        self.Option()
-
-    def Change_password(self):
-        pin = int(input("Enter Your Pin Number :"))
-        if pin == self.Pin[self.current_index]:
-            current_password = input("Enter your Current Password : ")
-            if current_password == self.Password[self.current_index]:
-                while True:
-                    new_password = input("Enter your New Password : ")
-                    re_new_password = input("Re-Enter Your New Password : ")
-                    if new_password == re_new_password:
-                        self.Password[self.current_index] = new_password
-                        print("Password Changed Successfully")
-                        break
-                    else:
-                        print("Password not matched Re enter again")
-            else:
-                print("invalid Password")
-        else:
-            print("invalid PIN")
-        self.Option()
-
-    def default(self):
-        print("Invalid Option")
-        print("Please Reenter Valid option")
-        self.Option()
-
-    def Exit(self):
-        print("THANK YOU")
-
-    def Option(self):
-        print("\n")
-        print("1    --> Withdraw\n2    --> Deposit\n3    --> Balance\n4    --> Change Password\n5    --> Exit\n")
-        self.option = int(input("Enter your Option : "))
-
-        switch_dict = {
-            1: self.withdraw,
-            2: self.Deposit,
-            3: self.Balance,
-            4: self.Change_password,
-            5: self.Exit
-        }
-        a = switch_dict.get(self.option, self.default)
-        a()
-
-    def UsernameCheck(self, current):
-        self.U_password = input("Enter your Password : ")
-        self.current_index = current
-        if self.U_password == self.Password[current]:
-            self.Option()
-
-        elif self.count < 2:
-            self.count += 1
-            print(f"{self.count} Attempt Done\nOnly   {3 - self.count}  Attempts are availabe")
-            self.UsernameCheck(current)
-        elif self.count == 2:
-            print("Account blocked..")
+    @balance.setter
+    def balance(self, amount):
+        self._balances[self.current_index] = amount
 
     def Login(self):
-        self.U_name = input("Enter your Username : ")
-
-        if self.U_name not in self.Username:
+        username = input("Enter your Username : ").strip()
+        if username not in self.Username:
             print("Invalid Username")
+            return
+        self.current_index = self.Username.index(username)
+        for remaining in (2, 1, 0):
+            if input("Enter your Password : ") == self.Password[self.current_index]:
+                self.Option()
+                return
+            if remaining:
+                print(f"Incorrect password. {remaining} attempts remaining.")
+        print("Account blocked for this session.")
+
+    def Option(self):
+        actions = {"1": self.withdraw, "2": self.Deposit,
+                   "3": self.Balance, "4": self.Change_password}
+        while True:
+            print("\n1 Withdraw   2 Deposit   3 Balance   4 Change Password   5 Exit")
+            option = input("Enter your Option : ").strip()
+            if option == "5":
+                print("THANK YOU")
+                return
+            if option in actions:
+                actions[option]()
+            else:
+                print("Invalid Option")
+
+    def _valid_pin(self):
+        return input("Enter your PIN : ").strip() == str(self.Pin[self.current_index])
+
+    @staticmethod
+    def _amount():
+        try:
+            value = int(input("Enter amount : "))
+            if value > 0:
+                return value
+        except ValueError:
+            pass
+        print("Enter a positive whole amount.")
+        return None
+
+    def withdraw(self):
+        amount = self._amount()
+        if amount is None:
+            return
+        if not self._valid_pin():
+            print("Invalid Pin Number")
+        elif amount > self.balance:
+            print("Insufficient Balance")
         else:
-            for i, value in enumerate(self.Username):
-                if value == self.U_name:
-                    current_user = i
-                    break
+            print("Your Previous Balance :", self.balance)
+            self.balance -= amount
+            print("Your Balance is", self.balance)
 
-            self.UsernameCheck(current_user)
+    def Deposit(self):
+        amount = self._amount()
+        if amount is None:
+            return
+        if not self._valid_pin():
+            print("PIN is not valid")
+            return
+        self.balance += amount
+        print("Successfully Deposited. Your Balance is", self.balance)
 
-start = ATM()
+    def Balance(self):
+        if self._valid_pin():
+            print("Your Balance is", self.balance)
+        else:
+            print("PIN is not valid")
+
+    def Change_password(self):
+        if not self._valid_pin():
+            print("Invalid PIN")
+            return
+        if input("Current password : ") != self.Password[self.current_index]:
+            print("Invalid Password")
+            return
+        while True:
+            new = input("New password : ")
+            confirm = input("Confirm new password : ")
+            if new.strip() and new == confirm:
+                self.Password[self.current_index] = new
+                print("Password Changed Successfully")
+                return
+            print("Password not matched or empty. Try again.")
+
+
+if __name__ == "__main__":
+    ATM().Login()
